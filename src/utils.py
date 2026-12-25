@@ -37,7 +37,7 @@ def evaluate_model(X_train, y_train, X_test, y_test, models,param):
                 error_score='raise'
             )   
             gs.fit(X_train, y_train)  
-            
+
 
             model.set_params(**gs.best_params_)  # Set the model's parameters to the best found by GridSearchCV
             model.fit(X_train, y_train)  # Fit the model with the best parameters on the training data
@@ -81,6 +81,15 @@ def evaluate_model(X_train, y_train, X_test, y_test, models,param):
 
 
         return report
+
+    except Exception as e:
+        raise CustomException(e, sys)
+
+
+def load_object(file_path):
+    try:
+        with open(file_path, "rb") as file_obj:
+            return pickle.load(file_obj)
 
     except Exception as e:
         raise CustomException(e, sys)
